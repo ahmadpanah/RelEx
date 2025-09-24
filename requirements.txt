@@ -1,0 +1,39 @@
+# Python requirements for RelEx
+
+# Core
+pydantic>=1.10
+sentencepiece
+transformers
+scikit-learn
+pandas
+numpy
+requests
+fastapi
+uvicorn
+python-dotenv
+
+# LLM and extraction
+openai
+outlines
+
+# Validation and units
+pint
+
+# Compliance (Prolog integration)
+swiplserver
+
+# YAML emission
+pyyaml
+jinja2
+
+# Testing
+pytest
+hypothesis
+
+# Optional: Kafka, MinIO, PostgreSQL
+kafka-python
+minio
+psycopg2-binary
+
+# For ONNX runtime (RoBERTa classifier)
+onnxruntime

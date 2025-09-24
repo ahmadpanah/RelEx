@@ -1,0 +1,17 @@
+# Example configuration for RelEx
+llm:
+  provider: openai
+  model: code-davinci-002
+  prompt_version: v1.0.0
+chunking:
+  chunk_size: 2048
+  overlap: 128
+filter:
+  classifier: roberta-base
+  threshold: 0.5
+emitter:
+  vendor: prometheus
+  output_dir: out/
+compliance:
+  prolog_image: swipl-docker
+  service_catalog: services.yaml

@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Canonical Intermediate Representation (CIR)",
+  "type": "object",
+  "properties": {
+    "name": {"type": "string"},
+    "metric": {
+      "type": "object",
+      "properties": {
+        "expr": {"type": "string"},
+        "unit": {"type": "string"},
+        "labels": {"type": "object"}
+      },
+      "required": ["expr", "unit", "labels"]
+    },
+    "threshold": {
+      "type": "object",
+      "properties": {
+        "op": {"type": "string", "enum": ["<=", ">=", "="]},
+        "value": {"type": "number"},
+        "percentile": {"type": ["number", "null"]}
+      },
+      "required": ["op", "value"]
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "duration": {"type": "integer"},
+        "rollup": {"type": "string"}
+      },
+      "required": ["duration", "rollup"]
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "error_budget": {"type": "number"},
+        "alert_burn_rate": {"type": "number"}
+      },
+      "required": ["error_budget", "alert_burn_rate"]
+    },
+    "meta": {"type": "object"}
+  },
+  "required": ["name", "metric", "threshold", "window", "budget", "meta"]
+}

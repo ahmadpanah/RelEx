@@ -1,0 +1,12 @@
+# Example Prometheus alerting rule YAML
+- alert: LatencyHighBurnRate
+  expr: |
+    (
+      slo:latency_success_rate5m < 0.99
+      and
+      slo:latency_success_rate1h < 0.99
+    )
+  for: 2m
+  labels:
+    severity: critical
+    slo: "latency-p99-450ms"

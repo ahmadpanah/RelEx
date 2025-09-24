@@ -1,0 +1,8 @@
+# Example Prometheus recording rule YAML
+- record: slo:latency_success_rate5m
+  expr: |
+    1 - (
+      sum(rate(http_latency_seconds_bucket{le="0.45"}[5m]))
+      /
+      sum(rate(http_latency_seconds_count[5m]))
+    )

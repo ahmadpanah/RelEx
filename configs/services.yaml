@@ -1,0 +1,10 @@
+# Example service dependency graph for compliance checking
+services:
+  - name: api-gateway
+    depends_on: [database]
+    sla:
+      availability: 0.9999
+  - name: database
+    depends_on: []
+    sla:
+      availability: 0.999

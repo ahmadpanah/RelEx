@@ -1,0 +1,21 @@
+{
+  "dashboard": {
+    "title": "SLO Dashboard",
+    "panels": [
+      {
+        "type": "gauge",
+        "title": "Error Budget",
+        "targets": [
+          {"expr": "1 - slo:latency_success_rate5m"}
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Latency Success Rate",
+        "targets": [
+          {"expr": "slo:latency_success_rate5m"}
+        ]
+      }
+    ]
+  }
+}

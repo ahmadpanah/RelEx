@@ -1,0 +1,7 @@
+# Example design document for RelEx demo
+
+The checkout service must maintain a p99 latency of below 450 ms over any 5-minute window.
+
+The API gateway should have 99.99% availability.
+
+If the database dependency only guarantees 99.9% availability, the API gateway SLO must not exceed this.
